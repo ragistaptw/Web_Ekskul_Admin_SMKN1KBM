@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMKN 1 KEBUMEN - Ekskul</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <header class="header-top">
+    <div class="header-logo">
+      <img src="img/logo.png" alt="Logo SMK"> <span>SMKN 1 KEBUMEN</span>
+    </div>
+
+    <nav class="nav-menu">
+      <button onclick="changePage('home-page')" class="nav-button active" id="nav-home">Beranda</button>
+      <button click="changePage('jurusan-page')" class="nav-button" id="nav-jurusan">Jurusan</button>
+      <button onclick="loadEkskulList()" class="nav-button" id="nav-ekskul">Ekskul</button>
+      <button click="changePage('prestasi-page')" class="nav-button" id="nav-prestasi">Prestasi</button>
+    </nav>
+
+    <!-- Login / Admin button (pojok kanan) -->
+    <div style="margin-left: 16px;">
+      <button id="login-btn" class="login-btn">Log in</button>
+    </div>
+  </header>
+
+  <!-- Login popup -->
+  <div id="login-popup" class="login-popup hidden">
+    <div class="login-card">
+      <h3>Login Admin</h3>
+      <input id="username" type="text" placeholder="Username">
+      <input id="password" type="password" placeholder="Password">
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button id="login-submit" class="btn">Masuk</button>
+        <button id="login-cancel" class="btn secondary">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HOME -->
+    <section id="home-page" class="page active">
+      <img src="img/fotosmk.png" alt="Foto Gedung SMKN 1 Kebumen" class="home-image">
+      <div class="home-content">
+        <h1 class="school-title">SMK NEGERI 1 KEBUMEN</h1>
+        <p class="school-description">SMK Negeri 1 Kebumen adalah sekolah menengah kejuruan yang berlokasi di Kabupaten Kebumen, Jawa Tengah. Sekolah ini memiliki tujuan mencetak lulusan yang beriman, terampil, dan siap bersaing di dunia kerja maupun melanjutkan pendidikan. Dengan berbagai jurusan seperti Akuntansi, Perkantoran, Pemasaran, Pengembangan Perangkat Lunak dan Gim, serta Desain Komunikasi Visual, SMKN 1 Kebumen berkomitmen memberikan pendidikan berbasis kompetensi, didukung oleh tenaga pengajar profesional dan fasilitas praktik yang memadai.</p>
+      </div>
+    </section>
+
+    <!-- Container dinamis -->
+    <div id="content-container"></div>
+
+    <!-- Ekskul List (inline so CSS layout matches yours) -->
+    <section id="ekskul-list-page" class="page">
+      <h3 class="page-title" style="text-align: left;">EKSKUL</h3>
+      <h5 class="page-subtitle" style="text-align: left;">Ekstrakulikuler SMKN 1 KEBUMEN</h5>
+
+      <div id="ekskul-grid" class="ekskul-grid">
+        <!-- existing static cards will be rendered by JS from data -->
+      </div>
+
+      <div style="margin-top:20px;">
+        <button id="add-ekskul-btn" class="btn hidden">Tambahkan Ekstra</button>
+      </div>
+    </section>
+
+    <!-- Detail page -->
+    <section id="detail-page" class="page">
+      <button onclick="changePage('ekskul-list-page')" class="back-button" style="margin-bottom: 20px;">
+        <i class="fas fa-arrow-left"></i> Kembali ke Daftar Ekskul
+      </button>
+
+      <div class="detail-header">
+        <div class="detail-image-container">
+          <img id="detail-image" src="" alt="Foto Ekskul">
+        </div>
+        <div class="detail-description">
+          <h2 id="detail-title">Nama Ekskul</h2>
+          <p id="detail-text">Deskripsi singkat ekskul...</p>
+
+          <!-- admin only: edit/delete shown dynamically -->
+          <div id="detail-admin-actions" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="detail-gallery">
+        <h3>Galeri</h3>
+        <div id="gallery-container" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Add Ekskul page -->
+    <section id="ekskul-add-page" class="page">
+      <button onclick="changePage('ekskul-list-page')" class="back-button" style="margin-bottom: 20px;">
+        <i class="fas fa-arrow-left"></i> Kembali ke Daftar Ekskul
+      </button>
+      <h3 class="page-title">TAMBAH / EDIT EKSTRAKURIKULER</h3>
+
+      <div class="form-container">
+        <label for="new-title">Judul Ekskul:</label>
+        <input type="text" id="new-title" placeholder="Isi Judul">
+
+        <label for="new-description" style="margin-top: 15px;">Deskripsi:</label>
+        <textarea id="new-description" rows="5" placeholder="Isi Deskripsi Ekskul..."></textarea>
+
+        <label for="new-main-image" style="margin-top: 15px;">Foto Utama (URL/Path):</label>
+        <input type="text" id="new-main-image" placeholder="isi URL/Almat Gambar">
+
+        <label for="new-gallery-images" style="margin-top: 15px;">Galeri Foto (Pisahkan dengan koma):</label>
+        <input type="text" id="new-gallery-images" placeholder="Contoh: URL, URL">
+
+        <div style="display:flex; gap:10px; margin-top:18px;">
+          <button id="save-ekskul-btn" class="btn">Simpan</button>
+          <button id="cancel-ekskul-btn" class="btn secondary">Batal</button>
+        </div>
+        <p id="add-ekskul-message" style="color: red; margin-top: 10px;"></p>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer-bottom">
+    <div class="footer-content">
+      <img src="img/logo.png" alt="Logo SMK" class="footer-logo">
+      <p>SMKN 1 KEBUMEN</p>
+      <p>Jl. Cemara No.37 Karangsari, Kebumen, Jawa Tengah</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
